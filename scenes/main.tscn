@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bydkgdvt32rlw"]
+
+[ext_resource type="Texture2D" uid="uid://royg2km70fao" path="res://assets/map/all floors.png" id="1_o5qli"]
+
+[node name="Main" type="Node2D" unique_id=139674553]
+
+[node name="World" type="Node2D" parent="." unique_id=2100115540]
+
+[node name="Sprite2D" type="Sprite2D" parent="World" unique_id=864806690]
+texture = ExtResource("1_o5qli")
+centered = false

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bcmp0w7eil2yi"]
+
+[ext_resource type="Texture2D" uid="uid://x2j3ovrw5iwl" path="res://assets/elevator/ele_elevator body.png" id="1_pf55e"]
+[ext_resource type="Script" uid="uid://cw0yw08lfivbl" path="res://scripts/elevator.gd" id="1_rtj8h"]
+[ext_resource type="Texture2D" uid="uid://cwy83rpqfoy6n" path="res://assets/elevator/ele_thruster_up.png" id="2_mrk6d"]
+[ext_resource type="Texture2D" uid="uid://bmuaou1jereos" path="res://assets/elevator/ele_thruster_down.png" id="3_y5ghj"]
+[ext_resource type="Texture2D" uid="uid://gjtgv8ewovck" path="res://assets/elevator/ele_left door closed.png" id="4_hschd"]
+[ext_resource type="Texture2D" uid="uid://bmi7nx6n67ajn" path="res://assets/elevator/ele_right door.png" id="5_3iwpb"]
+[ext_resource type="Texture2D" uid="uid://cvl27sitcek45" path="res://assets/elevator/ele_left brake.png" id="6_ee22d"]
+[ext_resource type="Texture2D" uid="uid://b7e2f3w7y1elw" path="res://assets/elevator/ele_right brake.png" id="7_majop"]
+
+[node name="elevator" type="Node2D" unique_id=105015590]
+script = ExtResource("1_rtj8h")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1372815460]
+
+[node name="body" type="Sprite2D" parent="Visuals" unique_id=826762033]
+texture = ExtResource("1_pf55e")
+
+[node name="topthrusters" type="Sprite2D" parent="Visuals" unique_id=1849572858]
+position = Vector2(0, -111)
+texture = ExtResource("2_mrk6d")
+
+[node name="bottomthrusters" type="Sprite2D" parent="Visuals" unique_id=1120213409]
+position = Vector2(0, 110)
+texture = ExtResource("3_y5ghj")
+
+[node name="leftdoor" type="Sprite2D" parent="Visuals" unique_id=524664178]
+position = Vector2(-57.5, 7)
+texture = ExtResource("4_hschd")
+
+[node name="rightdoor" type="Sprite2D" parent="Visuals" unique_id=1097577881]
+position = Vector2(62, 7)
+texture = ExtResource("5_3iwpb")
+
+[node name="leftbrake" type="Sprite2D" parent="Visuals" unique_id=1521468383]
+position = Vector2(-177, 0.5)
+texture = ExtResource("6_ee22d")
+
+[node name="rightbrake" type="Sprite2D" parent="Visuals" unique_id=1541953617]
+position = Vector2(177, 0.5)
+texture = ExtResource("7_majop")
