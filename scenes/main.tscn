@@ -1,11 +1,27 @@
 [gd_scene format=3 uid="uid://bydkgdvt32rlw"]
 
 [ext_resource type="Texture2D" uid="uid://royg2km70fao" path="res://assets/map/all floors.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dnvsd3bq3v64c" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bcmp0w7eil2yi" path="res://scenes/elevator.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=139674553]
+script = ExtResource("1_sugp2")
 
 [node name="World" type="Node2D" parent="." unique_id=2100115540]
 
-[node name="Sprite2D" type="Sprite2D" parent="World" unique_id=864806690]
+[node name="building" type="Sprite2D" parent="World" unique_id=864806690]
 texture = ExtResource("1_o5qli")
 centered = false
+
+[node name="elevator" parent="World" unique_id=105015590 instance=ExtResource("2_0wfyh")]
+position = Vector2(289, 540)
+acceleration = 4000.0
+max_speed = 2200.0
+brake_strength = 2500.0
+recovery_duration = 0.5
+
+[node name="DebugLabel" type="Label" parent="." unique_id=646773694]
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 35.0
