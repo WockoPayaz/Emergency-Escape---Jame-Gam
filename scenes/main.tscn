@@ -17,7 +17,7 @@ centered = false
 position = Vector2(289, 540)
 acceleration = 4000.0
 max_speed = 2200.0
-brake_strength = 2500.0
+brake_strength = 3500.0
 recovery_duration = 0.5
 
 [node name="DebugLabel" type="Label" parent="." unique_id=646773694]

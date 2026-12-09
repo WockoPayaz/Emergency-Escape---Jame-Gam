@@ -2,17 +2,55 @@
 
 [ext_resource type="Texture2D" uid="uid://x2j3ovrw5iwl" path="res://assets/elevator/ele_elevator body.png" id="1_pf55e"]
 [ext_resource type="Script" uid="uid://cw0yw08lfivbl" path="res://scripts/elevator.gd" id="1_rtj8h"]
+[ext_resource type="Script" uid="uid://beja7umm7jgvu" path="res://scripts/visuals.gd" id="2_fasgy"]
 [ext_resource type="Texture2D" uid="uid://cwy83rpqfoy6n" path="res://assets/elevator/ele_thruster_up.png" id="2_mrk6d"]
+[ext_resource type="Texture2D" uid="uid://bt062c2e8aivb" path="res://assets/elevator/ele_top flame.png" id="3_s8jgb"]
 [ext_resource type="Texture2D" uid="uid://bmuaou1jereos" path="res://assets/elevator/ele_thruster_down.png" id="3_y5ghj"]
 [ext_resource type="Texture2D" uid="uid://gjtgv8ewovck" path="res://assets/elevator/ele_left door closed.png" id="4_hschd"]
+[ext_resource type="Texture2D" uid="uid://c2gha4w6rfr5i" path="res://assets/elevator/ele_bottom flame.png" id="4_mr7up"]
 [ext_resource type="Texture2D" uid="uid://bmi7nx6n67ajn" path="res://assets/elevator/ele_right door.png" id="5_3iwpb"]
+[ext_resource type="Texture2D" uid="uid://ci6xub0ayy54" path="res://assets/elevator/ele_smoke top.png" id="5_bclct"]
+[ext_resource type="Texture2D" uid="uid://bjnailpkv552j" path="res://assets/elevator/ele_smoke bottom.png" id="6_8g65c"]
 [ext_resource type="Texture2D" uid="uid://cvl27sitcek45" path="res://assets/elevator/ele_left brake.png" id="6_ee22d"]
+[ext_resource type="Texture2D" uid="uid://qklawtqxf2su" path="res://assets/elevator/ele_brake effect left.png" id="7_cu5xf"]
 [ext_resource type="Texture2D" uid="uid://b7e2f3w7y1elw" path="res://assets/elevator/ele_right brake.png" id="7_majop"]
+[ext_resource type="Texture2D" uid="uid://b3woeqrqlkysv" path="res://assets/elevator/ele_brake effect right.png" id="8_sfyj5"]
+[ext_resource type="Texture2D" uid="uid://dyj8737272nln" path="res://assets/elevator/ele_speed lines.png" id="9_hnkag"]
 
 [node name="elevator" type="Node2D" unique_id=105015590]
 script = ExtResource("1_rtj8h")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1372815460]
+script = ExtResource("2_fasgy")
+
+[node name="Effects" type="Node2D" parent="Visuals" unique_id=393052223]
+
+[node name="topflame" type="Sprite2D" parent="Visuals/Effects" unique_id=443710515]
+position = Vector2(0, -178)
+texture = ExtResource("3_s8jgb")
+
+[node name="bottomflame" type="Sprite2D" parent="Visuals/Effects" unique_id=1877331863]
+position = Vector2(0, 180)
+texture = ExtResource("4_mr7up")
+
+[node name="topsmoke" type="Sprite2D" parent="Visuals/Effects" unique_id=1982550793]
+position = Vector2(0, -164)
+texture = ExtResource("5_bclct")
+
+[node name="bottomsmoke" type="Sprite2D" parent="Visuals/Effects" unique_id=106917117]
+position = Vector2(0, 166)
+texture = ExtResource("6_8g65c")
+
+[node name="leftsparks" type="Sprite2D" parent="Visuals/Effects" unique_id=1890057540]
+position = Vector2(-198, 0)
+texture = ExtResource("7_cu5xf")
+
+[node name="rightsparks" type="Sprite2D" parent="Visuals/Effects" unique_id=847853764]
+position = Vector2(198, 0)
+texture = ExtResource("8_sfyj5")
+
+[node name="speedlines" type="Sprite2D" parent="Visuals/Effects" unique_id=50901953]
+texture = ExtResource("9_hnkag")
 
 [node name="body" type="Sprite2D" parent="Visuals" unique_id=826762033]
 texture = ExtResource("1_pf55e")
