@@ -18,7 +18,31 @@ var crash_count: int = 0
 
 var starting_position: Vector2
 
+@export var floor_y: Array[float] = [998.0, 824.0, 673.0, 523.0, 371.0, 218.0, 82.0]
+
+@export var stop_tolerance: float = 20
+
+@export var stop_speed: float = 90
+
+var current_floor: int = -1
+var last_serviced_floor: int =0
+
+enum DoorState {
+	CLOSED,
+	OPENING,
+	OPEN,
+	CLOSING
+}
+var door_state: DoorState = DoorState.CLOSED
+
+@export var door_animation_time: float = 0.15
+@export var door_hold_time: float = 0.65
+var door_time_remaining: float = 0
+
 func _ready() -> void:
+	top_limit = floor_y[6]
+	bottom_limit = floor_y[0]
+	position.y = bottom_limit
 	starting_position = position
 
 
@@ -26,6 +50,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("restart"):
 		reset_elevator()
+		door_state = DoorState.CLOSED
+		door_time_remaining = 0
+		return
+		
+	if door_state != DoorState.CLOSED:
+		update_doors(delta)
 		return
 	
 	if recovery_remaining > 0:
@@ -70,6 +100,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		position.y = next_y
 		
+	check_floor_stop()
+		
 		
 		
 		
@@ -80,3 +112,83 @@ func reset_elevator() -> void:
 	braking = false
 	recovery_remaining = 0
 	crash_count = 0
+	current_floor= -1
+	last_serviced_floor = 0
+	
+	
+func get_nearby_floor() -> int:
+	for i in range(floor_y.size()):
+		var distance = absf(position.y -floor_y[i])
+		
+		if distance <= stop_tolerance:
+			return i
+	return -1
+	
+	
+func check_floor_stop() -> void:
+		var nearby_floor := get_nearby_floor()
+		
+		if last_serviced_floor != -1:
+			var distance = absf(position.y - floor_y[last_serviced_floor])
+			
+			if distance > stop_tolerance + 10:
+				last_serviced_floor= -1
+		
+		if nearby_floor == -1:
+			return
+			
+		if nearby_floor == last_serviced_floor:
+			return
+			
+		if recovery_remaining > 0:
+			return
+		
+		if thrust_direction != 0:
+			return
+		
+		if absf(velocity_y) > stop_speed:
+			return
+			
+			
+		position.y = floor_y[nearby_floor]
+		velocity_y = 0
+		thrust_direction = 0
+		braking = false
+		
+		current_floor = nearby_floor
+		last_serviced_floor = nearby_floor
+		
+		print("stopped at floor ", current_floor)
+		
+		start_door_cycle()
+		
+		
+func start_door_cycle() -> void:
+	door_state = DoorState.OPENING
+	door_time_remaining= door_animation_time
+
+func update_doors(delta: float) -> void:
+	door_time_remaining -= delta
+	
+	if door_time_remaining > 0:
+		return
+	
+	match door_state:
+		DoorState.OPENING:
+			door_state = DoorState.OPEN
+			door_time_remaining = door_hold_time
+			print("doors open")
+			
+		DoorState.OPEN:
+			door_state = DoorState.CLOSING
+			door_time_remaining = door_animation_time
+			print("doors closing")
+		
+		DoorState.CLOSING:
+			door_state = DoorState.CLOSED
+			door_time_remaining = 0
+			print("doors closed")
+	
+	
+	
+	
