@@ -1,6 +1,8 @@
 extends Node2D
 
 
+const ElevatorScript = preload("res://scripts/elevator.gd")
+
 @onready var elevator = get_parent()
 
 @onready var top_flame = $Effects/topflame
@@ -20,10 +22,20 @@ extends Node2D
 var left_brake_rest: float
 var right_brake_rest: float
 
+@onready var left_door: Sprite2D = $leftdoor
+@onready var right_door: Sprite2D = $rightdoor
+
+
+@onready var left_door_opening = $leftdooropening
+@onready var left_door_open = $leftdooropen
+
+@onready var right_door_opening = $rightdooropening
+@onready var right_door_open = $rightdooropen
 
 func _ready() -> void:
 	left_brake_rest = left_brake.position.x
 	right_brake_rest = right_brake.position.x
+
 
 func _process(delta: float) -> void:
 	var upward: bool = elevator.thrust_direction <0
@@ -54,4 +66,24 @@ func _process(delta: float) -> void:
 	
 	speed_lines.modulate.a = clampf((speed - 600) / 800, 0, 1)
 	
+	update_door_visuals()
 	
+	
+func update_door_visuals() -> void:
+	var closed = elevator.door_state == ElevatorScript.DoorState.CLOSED
+	
+	var opening = (
+		elevator.door_state == ElevatorScript.DoorState.OPENING
+		or elevator.door_state == ElevatorScript.DoorState. CLOSING
+	)
+	
+	var opened = elevator.door_state == ElevatorScript.DoorState.OPEN
+	
+	left_door.visible = closed
+	right_door.visible = closed
+	
+	left_door_opening.visible = opening
+	right_door_opening.visible = opening
+	
+	left_door_open.visible = opened
+	right_door_open.visible = opened

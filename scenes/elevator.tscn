@@ -4,14 +4,18 @@
 [ext_resource type="Script" uid="uid://cw0yw08lfivbl" path="res://scripts/elevator.gd" id="1_rtj8h"]
 [ext_resource type="Script" uid="uid://beja7umm7jgvu" path="res://scripts/visuals.gd" id="2_fasgy"]
 [ext_resource type="Texture2D" uid="uid://cwy83rpqfoy6n" path="res://assets/elevator/ele_thruster_up.png" id="2_mrk6d"]
+[ext_resource type="Texture2D" uid="uid://1oahakoqkxay" path="res://assets/elevator/ele_left door opening.png" id="3_8g65c"]
 [ext_resource type="Texture2D" uid="uid://bt062c2e8aivb" path="res://assets/elevator/ele_top flame.png" id="3_s8jgb"]
 [ext_resource type="Texture2D" uid="uid://bmuaou1jereos" path="res://assets/elevator/ele_thruster_down.png" id="3_y5ghj"]
+[ext_resource type="Texture2D" uid="uid://r7d11l7xcq7o" path="res://assets/elevator/ele_left door open.png" id="4_cu5xf"]
 [ext_resource type="Texture2D" uid="uid://gjtgv8ewovck" path="res://assets/elevator/ele_left door closed.png" id="4_hschd"]
 [ext_resource type="Texture2D" uid="uid://c2gha4w6rfr5i" path="res://assets/elevator/ele_bottom flame.png" id="4_mr7up"]
 [ext_resource type="Texture2D" uid="uid://bmi7nx6n67ajn" path="res://assets/elevator/ele_right door.png" id="5_3iwpb"]
 [ext_resource type="Texture2D" uid="uid://ci6xub0ayy54" path="res://assets/elevator/ele_smoke top.png" id="5_bclct"]
+[ext_resource type="Texture2D" uid="uid://1dfowl2mw0pb" path="res://assets/elevator/ele_right door opening.png" id="5_sfyj5"]
 [ext_resource type="Texture2D" uid="uid://bjnailpkv552j" path="res://assets/elevator/ele_smoke bottom.png" id="6_8g65c"]
 [ext_resource type="Texture2D" uid="uid://cvl27sitcek45" path="res://assets/elevator/ele_left brake.png" id="6_ee22d"]
+[ext_resource type="Texture2D" uid="uid://c4pjtxtkunor0" path="res://assets/elevator/ele_right door open.png" id="6_hnkag"]
 [ext_resource type="Texture2D" uid="uid://qklawtqxf2su" path="res://assets/elevator/ele_brake effect left.png" id="7_cu5xf"]
 [ext_resource type="Texture2D" uid="uid://b7e2f3w7y1elw" path="res://assets/elevator/ele_right brake.png" id="7_majop"]
 [ext_resource type="Texture2D" uid="uid://b3woeqrqlkysv" path="res://assets/elevator/ele_brake effect right.png" id="8_sfyj5"]
@@ -64,12 +68,32 @@ position = Vector2(0, 110)
 texture = ExtResource("3_y5ghj")
 
 [node name="leftdoor" type="Sprite2D" parent="Visuals" unique_id=524664178]
+visible = false
 position = Vector2(-57.5, 7)
 texture = ExtResource("4_hschd")
 
+[node name="leftdooropening" type="Sprite2D" parent="Visuals" unique_id=1241357235]
+visible = false
+position = Vector2(-93, 7)
+texture = ExtResource("3_8g65c")
+
+[node name="leftdooropen" type="Sprite2D" parent="Visuals" unique_id=1166395809]
+position = Vector2(-102, 7)
+texture = ExtResource("4_cu5xf")
+
 [node name="rightdoor" type="Sprite2D" parent="Visuals" unique_id=1097577881]
+visible = false
 position = Vector2(62, 7)
 texture = ExtResource("5_3iwpb")
+
+[node name="rightdooropening" type="Sprite2D" parent="Visuals" unique_id=1566074980]
+visible = false
+position = Vector2(96, 7)
+texture = ExtResource("5_sfyj5")
+
+[node name="rightdooropen" type="Sprite2D" parent="Visuals" unique_id=1291790017]
+position = Vector2(110, 7)
+texture = ExtResource("6_hnkag")
 
 [node name="leftbrake" type="Sprite2D" parent="Visuals" unique_id=1521468383]
 position = Vector2(-177, 0.5)
