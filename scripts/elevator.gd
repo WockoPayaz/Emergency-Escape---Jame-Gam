@@ -27,6 +27,12 @@ var starting_position: Vector2
 var current_floor: int = -1
 var last_serviced_floor: int =0
 
+@export var perfect_tolerance: float =5
+@export var perfect_speed: float = 30
+
+var perfect_stops: int = 0
+var last_stop_perfect: bool = false
+
 enum DoorState {
 	CLOSED,
 	OPENING,
@@ -114,6 +120,10 @@ func reset_elevator() -> void:
 	crash_count = 0
 	current_floor= -1
 	last_serviced_floor = 0
+	door_state = DoorState.CLOSED
+	door_time_remaining = 0
+	perfect_stops = 0
+	last_stop_perfect = false
 	
 	
 func get_nearby_floor() -> int:
@@ -149,6 +159,18 @@ func check_floor_stop() -> void:
 		if absf(velocity_y) > stop_speed:
 			return
 			
+			
+		var stop_error = absf(position.y - floor_y[nearby_floor])
+		
+		last_stop_perfect = (
+			stop_error <= perfect_tolerance
+			and absf(velocity_y) <= perfect_speed
+		)
+		
+		if last_stop_perfect:
+			perfect_stops +=1
+			print("PERFECT STOP WOW")
+		
 			
 		position.y = floor_y[nearby_floor]
 		velocity_y = 0
