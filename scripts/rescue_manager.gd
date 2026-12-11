@@ -44,6 +44,7 @@ var assigned_floor: int =-1
 func _ready() -> void:
 	
 	elevator.doors_opened.connect(_on_doors_opened)
+	elevator.rescue_reset_requested.connect(spawn_npcs)
 	spawn_npcs()
 	
 	
@@ -185,7 +186,7 @@ func _on_doors_opened(floor_number: int) -> void:
 			break
 		var slot := onboard_count()
 		
-		npc.cabin_offset = Vector2(-90 + slot * 60, 64)
+		npc.cabin_offset = Vector2(-58 + slot * 39, 64)
 		
 		npc.destination = cabin_position(npc)
 		

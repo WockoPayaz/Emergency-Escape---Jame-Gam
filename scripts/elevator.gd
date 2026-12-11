@@ -132,6 +132,8 @@ func reset_elevator() -> void:
 	door_time_remaining = 0
 	perfect_stops = 0
 	last_stop_perfect = false
+	service_in_progress = false
+	rescue_reset_requested.emit()
 	
 	
 func get_nearby_floor() -> int:
