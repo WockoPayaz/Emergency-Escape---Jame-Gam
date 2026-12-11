@@ -9,6 +9,43 @@
 [ext_resource type="Script" uid="uid://djy1l80n0ff80" path="res://scripts/mission_controller.gd" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://ddqr122cx85cj" path="res://assets/map/ele_severe damage.png" id="6_choun"]
 
+[sub_resource type="Animation" id="Animation_tipki"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("World:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_85g3d"]
+resource_name = "crash_shake"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("World:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.050105765, 0.100439556, 0.15116353, 0.20110713, 0.25066057, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-12, 7), Vector2(12, -9), Vector2(-8, 5), Vector2(6, -4), Vector2(-3, 2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_choun"]
+_data = {
+&"RESET": SubResource("Animation_tipki"),
+&"crash_shake": SubResource("Animation_85g3d")
+}
+
 [node name="Main" type="Node2D" unique_id=139674553]
 script = ExtResource("1_sugp2")
 
@@ -155,7 +192,7 @@ rescue_label = NodePath("../RescueLabel")
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label", "minor_damage", "moderate_damage", "severe_damage")]
+[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label", "minor_damage", "moderate_damage", "severe_damage", "world_animation", "world")]
 script = ExtResource("5_tbgi4")
 time_label = NodePath("../HUD/TimeLabel")
 elevator_node = NodePath("../World/elevator")
@@ -165,6 +202,8 @@ results_label = NodePath("../HUD/Resultspanel/resultslabel")
 minor_damage = NodePath("../World/damage/minor")
 moderate_damage = NodePath("../World/damage/moderate")
 severe_damage = NodePath("../World/damage/severe")
+world_animation = NodePath("../worldanimation")
+world = NodePath("../World")
 
 [node name="MissionTimer" type="Timer" parent="MissionController" unique_id=275119234]
 wait_time = 60.0
@@ -193,3 +232,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="worldanimation" type="AnimationPlayer" parent="." unique_id=2098429016]
+libraries/ = SubResource("AnimationLibrary_choun")

@@ -27,9 +27,17 @@ var game_state: Gamestate = Gamestate.PLAYING
 @export var severe_damage: Node2D
 var damage_stage: int = 0
 
+@export var world_animation: AnimationPlayer
+@export var world: Node2D
+var world_rest_position: Vector2
+
 func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
 	elevator.rescue_reset_requested.connect(start_mission)
+	
+	world_rest_position = world.position
+	elevator.elevator_crashed.connect(play_crash_shake)
+	
 	start_mission()
 	elevator.perfect_stop_acheived.connect(add_bonus_time)
 	
@@ -103,6 +111,10 @@ func start_mission() -> void:
 	moderate_damage.hide()
 	severe_damage.hide()
 	
+	
+	world_animation.stop()
+	world.position = world_rest_position
+	
 
 
 func add_bonus_time() ->void:
@@ -125,3 +137,13 @@ func update_damage(seconds_left: int) -> void:
 	minor_damage.visible = damage_stage >= 1
 	moderate_damage.visible = damage_stage >=2
 	severe_damage.visible = damage_stage >=3
+
+
+
+func play_crash_shake() -> void:
+	if game_state != Gamestate.PLAYING:
+		return
+		
+	world_animation.stop()
+	world.position = world_rest_position
+	world_animation.play("crash_shake")

@@ -58,6 +58,8 @@ var mission_active: bool = true
 
 signal perfect_stop_acheived
 
+signal elevator_crashed
+
 func _ready() -> void:
 	top_limit = floor_y[6]
 	bottom_limit = floor_y[0]
@@ -115,6 +117,8 @@ func _physics_process(delta: float) -> void:
 			braking = false
 			
 			print("noobie u crashed this many times: ", crash_count)
+			
+			elevator_crashed.emit()
 			
 		position.y = clampf(next_y, top_limit, bottom_limit)
 		
