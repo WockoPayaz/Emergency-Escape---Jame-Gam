@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://dnvsd3bq3v64c" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bcmp0w7eil2yi" path="res://scenes/elevator.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://cmuxmec4uj4t5" path="res://scripts/rescue_manager.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://5isxfdsy5pao" path="res://assets/map/ele_minor damage.png" id="4_tipki"]
+[ext_resource type="Texture2D" uid="uid://dkhs7o0kvdmay" path="res://assets/map/ele_moderate damage.png" id="5_85g3d"]
 [ext_resource type="Script" uid="uid://djy1l80n0ff80" path="res://scripts/mission_controller.gd" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ddqr122cx85cj" path="res://assets/map/ele_severe damage.png" id="6_choun"]
 
 [node name="Main" type="Node2D" unique_id=139674553]
 script = ExtResource("1_sugp2")
@@ -26,6 +29,116 @@ recovery_duration = 1.0
 [node name="NPCs" type="Node2D" parent="World" unique_id=363325135]
 z_index = 1
 
+[node name="damage" type="Node2D" parent="World" unique_id=1035358752]
+
+[node name="minor" type="Node2D" parent="World/damage" unique_id=1865619644]
+
+[node name="EleMinorDamage" type="Sprite2D" parent="World/damage/minor" unique_id=1300853506]
+position = Vector2(1557, 217)
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage2" type="Sprite2D" parent="World/damage/minor" unique_id=1441258777]
+position = Vector2(1170, 372)
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage3" type="Sprite2D" parent="World/damage/minor" unique_id=1857449528]
+position = Vector2(1861, 520)
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage4" type="Sprite2D" parent="World/damage/minor" unique_id=1102319882]
+position = Vector2(935, 662)
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage5" type="Sprite2D" parent="World/damage/minor" unique_id=158734950]
+position = Vector2(880, 835)
+rotation = -0.36133662
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage6" type="Sprite2D" parent="World/damage/minor" unique_id=2119955087]
+position = Vector2(1268, 1018)
+rotation = 0.34017825
+texture = ExtResource("4_tipki")
+
+[node name="EleMinorDamage7" type="Sprite2D" parent="World/damage/minor" unique_id=1298787674]
+position = Vector2(1609, 361)
+rotation = -0.7014742
+texture = ExtResource("4_tipki")
+
+[node name="moderate" type="Node2D" parent="World/damage" unique_id=2031657897]
+
+[node name="EleModerateDamage" type="Sprite2D" parent="World/damage/moderate" unique_id=1116456539]
+position = Vector2(1034, 361)
+rotation = -1.508755
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage2" type="Sprite2D" parent="World/damage/moderate" unique_id=1353415181]
+position = Vector2(1085, 85)
+rotation = -0.6809446
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage3" type="Sprite2D" parent="World/damage/moderate" unique_id=3086347]
+position = Vector2(947, 655)
+rotation = -0.6809446
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage4" type="Sprite2D" parent="World/damage/moderate" unique_id=1573638128]
+position = Vector2(1068, 837)
+rotation = 0.20531648
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage5" type="Sprite2D" parent="World/damage/moderate" unique_id=1865131991]
+position = Vector2(1258.0001, 1005)
+rotation = 1.1406858
+scale = Vector2(1.0179662, 0.8911066)
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage6" type="Sprite2D" parent="World/damage/moderate" unique_id=303316679]
+position = Vector2(1320, 529.0001)
+rotation = -0.9712081
+scale = Vector2(1.0179662, 0.8911066)
+texture = ExtResource("5_85g3d")
+
+[node name="EleModerateDamage7" type="Sprite2D" parent="World/damage/moderate" unique_id=1481167181]
+position = Vector2(1781, 821)
+rotation = 0.20671201
+scale = Vector2(1.0179662, 0.8911066)
+texture = ExtResource("5_85g3d")
+
+[node name="severe" type="Node2D" parent="World/damage" unique_id=174644487]
+
+[node name="EleSevereDamage" type="Sprite2D" parent="World/damage/severe" unique_id=747467340]
+position = Vector2(1714, 518)
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage2" type="Sprite2D" parent="World/damage/severe" unique_id=772316626]
+position = Vector2(767, 668)
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage3" type="Sprite2D" parent="World/damage/severe" unique_id=91286697]
+position = Vector2(1154.9999, 1004.99994)
+rotation = 0.6285077
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage4" type="Sprite2D" parent="World/damage/severe" unique_id=1015145881]
+position = Vector2(853, 220)
+rotation = -1.0981994
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage5" type="Sprite2D" parent="World/damage/severe" unique_id=1706368114]
+position = Vector2(1200.0001, 69.999954)
+rotation = -0.25002074
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage6" type="Sprite2D" parent="World/damage/severe" unique_id=194854948]
+position = Vector2(797.9999, 1000)
+rotation = -0.25002074
+texture = ExtResource("6_choun")
+
+[node name="EleSevereDamage7" type="Sprite2D" parent="World/damage/severe" unique_id=1616822190]
+position = Vector2(1668, 826.00006)
+rotation = -0.25002074
+texture = ExtResource("6_choun")
+
 [node name="DebugLabel" type="Label" parent="." unique_id=646773694]
 offset_left = 20.0
 offset_top = 12.0
@@ -42,13 +155,16 @@ rescue_label = NodePath("../RescueLabel")
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label")]
+[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label", "minor_damage", "moderate_damage", "severe_damage")]
 script = ExtResource("5_tbgi4")
 time_label = NodePath("../HUD/TimeLabel")
 elevator_node = NodePath("../World/elevator")
 rescue_manager_node = NodePath("../RescueManager")
 results_panel = NodePath("../HUD/Resultspanel")
 results_label = NodePath("../HUD/Resultspanel/resultslabel")
+minor_damage = NodePath("../World/damage/minor")
+moderate_damage = NodePath("../World/damage/moderate")
+severe_damage = NodePath("../World/damage/severe")
 
 [node name="MissionTimer" type="Timer" parent="MissionController" unique_id=275119234]
 wait_time = 60.0
@@ -66,6 +182,7 @@ text = "01:00"
 horizontal_alignment = 1
 
 [node name="Resultspanel" type="PanelContainer" parent="HUD" unique_id=1820256581]
+visible = false
 offset_left = 650.0
 offset_top = 350.0
 offset_right = 1270.0

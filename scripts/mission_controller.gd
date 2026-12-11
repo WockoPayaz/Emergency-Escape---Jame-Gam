@@ -22,6 +22,10 @@ var game_state: Gamestate = Gamestate.PLAYING
 @export var results_panel: PanelContainer
 @export var results_label: Label
 
+@export var minor_damage: Node2D
+@export var moderate_damage: Node2D
+@export var severe_damage: Node2D
+var damage_stage: int = 0
 
 func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
@@ -38,6 +42,9 @@ func _process(_delta: float) -> void:
 		time_label.modulate = Color("#D96750")
 	else:
 		time_label.modulate = Color("#E8DFCA")
+	
+	if game_state == Gamestate.PLAYING:
+		update_damage(seconds_left)
 		
 func finish_mission()->void:
 	if game_state != Gamestate.PLAYING:
@@ -91,6 +98,11 @@ func start_mission() -> void:
 	
 	mission_timer.start(60)
 	
+	damage_stage=0
+	minor_damage.hide()
+	moderate_damage.hide()
+	severe_damage.hide()
+	
 
 
 func add_bonus_time() ->void:
@@ -99,3 +111,17 @@ func add_bonus_time() ->void:
 	mission_timer.start(mission_timer.time_left +3)
 	
 	print("+3 seconds!")
+	
+	
+	
+func update_damage(seconds_left: int) -> void:
+	if seconds_left <= 10:
+		damage_stage = maxi(damage_stage, 3)
+	elif seconds_left <= 20:
+		damage_stage = maxi(damage_stage,2)
+	elif seconds_left <= 40:
+		damage_stage = maxi(damage_stage, 1)
+	
+	minor_damage.visible = damage_stage >= 1
+	moderate_damage.visible = damage_stage >=2
+	severe_damage.visible = damage_stage >=3
