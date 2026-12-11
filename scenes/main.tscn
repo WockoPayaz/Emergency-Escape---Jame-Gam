@@ -17,10 +17,11 @@ centered = false
 
 [node name="elevator" parent="World" unique_id=105015590 instance=ExtResource("2_0wfyh")]
 position = Vector2(289, 82)
-acceleration = 4000.0
-max_speed = 2200.0
+acceleration = 14000.0
+max_speed = 5000.0
 brake_strength = 3500.0
-recovery_duration = 0.5
+passive_drag = 200.0
+recovery_duration = 1.0
 
 [node name="NPCs" type="Node2D" parent="World" unique_id=363325135]
 z_index = 1
