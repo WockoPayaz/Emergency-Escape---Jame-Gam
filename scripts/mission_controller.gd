@@ -31,6 +31,10 @@ var damage_stage: int = 0
 @export var world: Node2D
 var world_rest_position: Vector2
 
+
+@export var bonus_animation: AnimationPlayer
+@export var bonus_label: Label
+
 func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
 	elevator.rescue_reset_requested.connect(start_mission)
@@ -40,6 +44,8 @@ func _ready() -> void:
 	
 	start_mission()
 	elevator.perfect_stop_acheived.connect(add_bonus_time)
+	
+	world_animation.animation_finished.connect(_on_world_animation_finished)
 	
 func _process(_delta: float) -> void:
 	var seconds_left = ceili(mission_timer.time_left)
@@ -53,6 +59,7 @@ func _process(_delta: float) -> void:
 	
 	if game_state == Gamestate.PLAYING:
 		update_damage(seconds_left)
+		rescue_manager.update_npc_mood(damage_stage >=2)
 		
 func finish_mission()->void:
 	if game_state != Gamestate.PLAYING:
@@ -73,7 +80,11 @@ func finish_mission()->void:
 	print("crashes: ", elevator.crash_count)
 	print("perfect stops: ", elevator.perfect_stops)
 	
-	show_results()
+	world_animation.stop()
+	world.position = world_rest_position
+	
+	update_damage(0)
+	world_animation.play("collapse")
 		
 		
 		
@@ -99,6 +110,7 @@ func show_results() -> void:
 	
 	
 func start_mission() -> void:
+	world.modulate = Color.WHITE
 	game_state = Gamestate.PLAYING
 	
 	results_panel.hide()
@@ -115,6 +127,9 @@ func start_mission() -> void:
 	world_animation.stop()
 	world.position = world_rest_position
 	
+	bonus_animation.stop()
+	bonus_label.modulate.a = 0
+	
 
 
 func add_bonus_time() ->void:
@@ -123,6 +138,8 @@ func add_bonus_time() ->void:
 	mission_timer.start(mission_timer.time_left +3)
 	
 	print("+3 seconds!")
+	bonus_animation.stop()
+	bonus_animation.play("bonus")
 	
 	
 	
@@ -137,6 +154,17 @@ func update_damage(seconds_left: int) -> void:
 	minor_damage.visible = damage_stage >= 1
 	moderate_damage.visible = damage_stage >=2
 	severe_damage.visible = damage_stage >=3
+	
+	match damage_stage:
+		0:
+			world.modulate= Color.WHITE
+		1: 
+			world.modulate= Color.WHITE
+		2: 
+			world.modulate= Color("#FFE0BF")
+		3: 
+			world.modulate= Color("#FFB0A0")
+			
 
 
 
@@ -147,3 +175,9 @@ func play_crash_shake() -> void:
 	world_animation.stop()
 	world.position = world_rest_position
 	world_animation.play("crash_shake")
+	
+	
+func _on_world_animation_finished(animation_name: StringName) -> void:
+	if animation_name == "collapse":
+		if game_state != Gamestate.PLAYING:
+			show_results()

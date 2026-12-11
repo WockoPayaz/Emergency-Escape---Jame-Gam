@@ -234,7 +234,10 @@ func _physics_process(delta: float) -> void:
 				if npc.walk_to(npc.destination, delta):
 					npc.state = RescueCivilian.RescueState.SAFE
 					rescued_count += 1
-					npc.hide()
+					npc.sprite.play("celebrate")
+					var celebration = npc.create_tween()
+					celebration.tween_interval(0.6)
+					celebration.tween_callback(npc.hide)
 					print("Rescued: ", rescued_count, "/11")
 	elevator.service_in_progress = busy
 	
@@ -271,3 +274,14 @@ func start_evacuation() -> void:
 func freeze_npcs() -> void:
 	for npc in npcs:
 		npc.sprite.pause()
+		
+		
+		
+func update_npc_mood(panicking: bool) -> void:
+	for npc in npcs:
+		if npc.state != RescueCivilian.RescueState.WAITING:
+			continue
+		var animation_name = "panic" if panicking else "idle"
+		
+		if npc.sprite.animation != animation_name:
+			npc.sprite.play(animation_name)

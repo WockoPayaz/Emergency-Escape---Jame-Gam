@@ -9,6 +9,42 @@
 [ext_resource type="Script" uid="uid://djy1l80n0ff80" path="res://scripts/mission_controller.gd" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://ddqr122cx85cj" path="res://assets/map/ele_severe damage.png" id="6_choun"]
 
+[sub_resource type="Animation" id="Animation_choun"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BonusLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ya4ey"]
+resource_name = "bonus"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BonusLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.59933734, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eb6dy"]
+_data = {
+&"RESET": SubResource("Animation_choun"),
+&"bonus": SubResource("Animation_ya4ey")
+}
+
 [sub_resource type="Animation" id="Animation_tipki"]
 length = 0.001
 tracks/0/type = "value"
@@ -22,6 +58,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_eb6dy"]
+resource_name = "collapse"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("World:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0966096, 0.19679733, 0.30235225, 0.40254, 0.5045168, 0.64943117, 0.8015018, 1.0036664, 1.2523466, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-18, 5), Vector2(18, -5), Vector2(-22, 8), Vector2(15, -6), Vector2(-10, 15), Vector2(8, 35), Vector2(-5, 100), Vector2(0, 300), Vector2(0, 750), Vector2(0, 1200)]
 }
 
 [sub_resource type="Animation" id="Animation_85g3d"]
@@ -43,6 +95,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_choun"]
 _data = {
 &"RESET": SubResource("Animation_tipki"),
+&"collapse": SubResource("Animation_eb6dy"),
 &"crash_shake": SubResource("Animation_85g3d")
 }
 
@@ -192,7 +245,7 @@ rescue_label = NodePath("../RescueLabel")
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label", "minor_damage", "moderate_damage", "severe_damage", "world_animation", "world")]
+[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label", "minor_damage", "moderate_damage", "severe_damage", "world_animation", "world", "bonus_animation", "bonus_label")]
 script = ExtResource("5_tbgi4")
 time_label = NodePath("../HUD/TimeLabel")
 elevator_node = NodePath("../World/elevator")
@@ -204,6 +257,8 @@ moderate_damage = NodePath("../World/damage/moderate")
 severe_damage = NodePath("../World/damage/severe")
 world_animation = NodePath("../worldanimation")
 world = NodePath("../World")
+bonus_animation = NodePath("../HUD/BonusAnimation")
+bonus_label = NodePath("../HUD/BonusLabel")
 
 [node name="MissionTimer" type="Timer" parent="MissionController" unique_id=275119234]
 wait_time = 60.0
@@ -232,6 +287,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BonusLabel" type="Label" parent="HUD" unique_id=1947822720]
+modulate = Color(1, 1, 1, 0)
+offset_left = 1585.0
+offset_top = 228.0
+offset_right = 1911.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.14349025, 0.9999997, 0.12722757, 1)
+theme_override_font_sizes/font_size = 36
+text = "PERFECT STOP! +3s"
+horizontal_alignment = 1
+
+[node name="BonusAnimation" type="AnimationPlayer" parent="HUD" unique_id=1115190924]
+libraries/ = SubResource("AnimationLibrary_eb6dy")
 
 [node name="worldanimation" type="AnimationPlayer" parent="." unique_id=2098429016]
 libraries/ = SubResource("AnimationLibrary_choun")
