@@ -55,6 +55,9 @@ var door_time_remaining: float = 0
 
 var mission_active: bool = true
 
+
+signal perfect_stop_acheived
+
 func _ready() -> void:
 	top_limit = floor_y[6]
 	bottom_limit = floor_y[0]
@@ -189,6 +192,7 @@ func check_floor_stop() -> void:
 		if last_stop_perfect:
 			perfect_stops +=1
 			print("PERFECT STOP WOW")
+			perfect_stop_acheived.emit()
 		
 			
 		position.y = floor_y[nearby_floor]

@@ -27,6 +27,7 @@ func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
 	elevator.rescue_reset_requested.connect(start_mission)
 	start_mission()
+	elevator.perfect_stop_acheived.connect(add_bonus_time)
 	
 func _process(_delta: float) -> void:
 	var seconds_left = ceili(mission_timer.time_left)
@@ -88,6 +89,13 @@ func start_mission() -> void:
 	results_panel.hide()
 	time_label.modulate = Color("#E8DFCA")
 	
-	mission_timer.start()
+	mission_timer.start(60)
 	
+
+
+func add_bonus_time() ->void:
+	if game_state != Gamestate.PLAYING:
+		return
+	mission_timer.start(mission_timer.time_left +3)
 	
+	print("+3 seconds!")
