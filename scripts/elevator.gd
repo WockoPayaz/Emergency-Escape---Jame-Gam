@@ -60,6 +60,8 @@ signal perfect_stop_acheived
 
 signal elevator_crashed
 
+var crashed: bool = false
+
 func _ready() -> void:
 	top_limit = floor_y[6]
 	bottom_limit = floor_y[0]
@@ -112,6 +114,7 @@ func _physics_process(delta: float) -> void:
 		
 		if absf(velocity_y) >= crash_speed:
 			crash_count += 1
+			crashed = true
 			recovery_remaining = recovery_duration
 			thrust_direction = 0
 			braking = false
@@ -149,6 +152,8 @@ func reset_elevator() -> void:
 	
 	mission_active=true
 	
+	crashed= false
+	
 	rescue_reset_requested.emit()
 	
 	
@@ -163,6 +168,8 @@ func get_nearby_floor() -> int:
 	
 func check_floor_stop() -> void:
 		var nearby_floor := get_nearby_floor()
+		if nearby_floor != 0 and nearby_floor != floor_y.size() -1:
+			crashed = false
 		
 		if last_serviced_floor != -1:
 			var distance = absf(position.y - floor_y[last_serviced_floor])
@@ -191,6 +198,7 @@ func check_floor_stop() -> void:
 		last_stop_perfect = (
 			stop_error <= perfect_tolerance
 			and absf(velocity_y) <= perfect_speed
+			and not crashed
 		)
 		
 		if last_stop_perfect:
