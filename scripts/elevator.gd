@@ -53,6 +53,8 @@ var door_state: DoorState = DoorState.CLOSED
 @export var door_hold_time: float = 0.65
 var door_time_remaining: float = 0
 
+var mission_active: bool = true
+
 func _ready() -> void:
 	top_limit = floor_y[6]
 	bottom_limit = floor_y[0]
@@ -62,10 +64,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	
 	if Input.is_action_just_pressed("restart"):
 		reset_elevator()
 		door_state = DoorState.CLOSED
 		door_time_remaining = 0
+		return
+	
+	if not mission_active:
 		return
 		
 	if door_state != DoorState.CLOSED:
@@ -226,6 +232,11 @@ func update_doors(delta: float) -> void:
 			door_time_remaining = 0
 			print("doors closed")
 	
-	
+func stop_gameplay() -> void:
+	mission_active = false
+	velocity_y = 0
+	thrust_direction = 0
+	braking= false
+	service_in_progress= false
 	
 	

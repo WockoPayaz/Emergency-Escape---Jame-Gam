@@ -202,6 +202,9 @@ func _on_doors_opened(floor_number: int) -> void:
 		
 func _physics_process(delta: float) -> void:
 	
+	if not elevator.mission_active:
+		return
+	
 	var was_serving: bool = elevator.service_in_progress
 	var busy: bool = false
 	
@@ -265,4 +268,6 @@ func start_evacuation() -> void:
 		elevator.service_in_progress = true
 		
 		
-		
+func freeze_npcs() -> void:
+	for npc in npcs:
+		npc.sprite.pause()

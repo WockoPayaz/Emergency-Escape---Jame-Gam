@@ -41,9 +41,11 @@ rescue_label = NodePath("../RescueLabel")
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label")]
+[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node")]
 script = ExtResource("5_tbgi4")
 time_label = NodePath("../HUD/TimeLabel")
+elevator_node = NodePath("../World/elevator")
+rescue_manager_node = NodePath("../RescueManager")
 
 [node name="MissionTimer" type="Timer" parent="MissionController" unique_id=275119234]
 wait_time = 60.0
