@@ -1,5 +1,13 @@
 extends Node2D
 
+
+signal doors_opened(floor_number: int)
+signal rescue_reset_requested
+
+var service_in_progress: bool = false
+
+
+
 var velocity_y: float=0.0
 @export var acceleration: float = 2400.0
 @export var max_speed: float = 1650
@@ -190,6 +198,10 @@ func start_door_cycle() -> void:
 	door_time_remaining= door_animation_time
 
 func update_doors(delta: float) -> void:
+	
+	if door_state == DoorState.OPEN and service_in_progress:
+		return
+		
 	door_time_remaining -= delta
 	
 	if door_time_remaining > 0:
@@ -200,6 +212,7 @@ func update_doors(delta: float) -> void:
 			door_state = DoorState.OPEN
 			door_time_remaining = door_hold_time
 			print("doors open")
+			doors_opened.emit(current_floor)
 			
 		DoorState.OPEN:
 			door_state = DoorState.CLOSING
