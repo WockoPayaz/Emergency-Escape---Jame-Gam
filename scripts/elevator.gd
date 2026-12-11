@@ -139,6 +139,9 @@ func reset_elevator() -> void:
 	perfect_stops = 0
 	last_stop_perfect = false
 	service_in_progress = false
+	
+	mission_active=true
+	
 	rescue_reset_requested.emit()
 	
 	

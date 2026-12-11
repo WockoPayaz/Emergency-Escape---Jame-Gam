@@ -41,11 +41,13 @@ rescue_label = NodePath("../RescueLabel")
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node")]
+[node name="MissionController" type="Node" parent="." unique_id=726875033 node_paths=PackedStringArray("time_label", "elevator_node", "rescue_manager_node", "results_panel", "results_label")]
 script = ExtResource("5_tbgi4")
 time_label = NodePath("../HUD/TimeLabel")
 elevator_node = NodePath("../World/elevator")
 rescue_manager_node = NodePath("../RescueManager")
+results_panel = NodePath("../HUD/Resultspanel")
+results_label = NodePath("../HUD/Resultspanel/resultslabel")
 
 [node name="MissionTimer" type="Timer" parent="MissionController" unique_id=275119234]
 wait_time = 60.0
@@ -61,3 +63,15 @@ offset_bottom = 241.0
 theme_override_font_sizes/font_size = 48
 text = "01:00"
 horizontal_alignment = 1
+
+[node name="Resultspanel" type="PanelContainer" parent="HUD" unique_id=1820256581]
+offset_left = 650.0
+offset_top = 350.0
+offset_right = 1270.0
+offset_bottom = 730.0
+
+[node name="resultslabel" type="Label" parent="HUD/Resultspanel" unique_id=1483584794]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1

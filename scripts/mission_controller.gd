@@ -19,9 +19,14 @@ var game_state: Gamestate = Gamestate.PLAYING
 @onready var rescue_manager = rescue_manager_node
 
 
+@export var results_panel: PanelContainer
+@export var results_label: Label
+
+
 func _ready() -> void:
 	mission_timer.timeout.connect(finish_mission)
-	mission_timer.start()
+	elevator.rescue_reset_requested.connect(start_mission)
+	start_mission()
 	
 func _process(_delta: float) -> void:
 	var seconds_left = ceili(mission_timer.time_left)
@@ -51,5 +56,38 @@ func finish_mission()->void:
 	print("Rescued: ", rescue_manager.rescued_count)
 	print("crashes: ", elevator.crash_count)
 	print("perfect stops: ", elevator.perfect_stops)
+	
+	show_results()
 		
 		
+		
+		
+func show_results() -> void:
+	
+	var heading: String
+	
+	if game_state == Gamestate.VICTORY:
+		heading = "Mission Successfull!"
+	else: heading="Mission Failed :<"
+	
+	results_label.text = (
+		"%s\n\n" + "NPCS rescued: %d/%d\n" + "Crashes: %d\n" + "Perfect Stops: %d\n\n" + "Press R to restart") % [
+			heading,
+			rescue_manager.rescued_count,
+			rescue_manager.TOTAL_NPCS,
+			elevator.crash_count,
+			elevator.perfect_stops
+		]
+	results_panel.show()
+	
+	
+	
+func start_mission() -> void:
+	game_state = Gamestate.PLAYING
+	
+	results_panel.hide()
+	time_label.modulate = Color("#E8DFCA")
+	
+	mission_timer.start()
+	
+	
